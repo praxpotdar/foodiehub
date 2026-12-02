@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}<div class="container py-5">
+<h1 class="section-title mb-4">{{ title or (cat + ' menu' if cat else 'Our menu') }}</h1>
+{% if not title %}<div class="d-flex gap-2 flex-wrap mb-4"><a class="btn rounded-pill {{ 'btn-chili' if not cat else 'btn-light' }}" href="{{ url_for('menu') }}">All</a>
+{% for n,e in categories %}<a class="btn rounded-pill {{ 'btn-chili' if cat==n else 'btn-light' }}" href="{{ url_for('menu', category=n) }}">{{ e }} {{ n }}</a>{% endfor %}</div>
+<form class="panel row g-2 mb-4"><input type="hidden" name="category" value="{{ cat }}">
+<div class="col-md-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Search food by name"></div>
+<div class="col-6 col-md-2"><input class="form-control" name="min" value="{{ lo }}" placeholder="Min ₹"></div>
+<div class="col-6 col-md-2"><input class="form-control" name="max" value="{{ hi }}" placeholder="Max ₹"></div>
+<div class="col-md-2"><select class="form-select" name="sort"><option value="">Sort by</option><option value="low" {{ 'selected' if sort=='low' }}>Price: low to high</option><option value="high" {{ 'selected' if sort=='high' }}>Price: high to low</option><option value="rating" {{ 'selected' if sort=='rating' }}>Top rated</option></select></div>
+<div class="col-md-2"><button class="btn btn-chili w-100">Apply</button></div></form>{% endif %}
+<div class="row g-4">{% for f in items %}{% include '_card.html' %}{% else %}<p class="text-muted">Nothing found. Try a different search or clear the filters.</p>{% endfor %}</div></div>{% endblock %}

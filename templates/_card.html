@@ -1,0 +1,8 @@
+<div class="col-6 col-lg-3"><div class="food-card">
+<div class="thumb"><a href="{{ url_for('wishlist_toggle', fid=f.id) }}" class="heart {{ 'on' if f.id in wishlist }}"><i class="bi bi-heart{{ '-fill' if f.id in wishlist }}"></i></a>
+<span class="tag">{{ f.category }}</span>{{ f.emoji }}<img src="{{ f.image }}" alt="{{ f.name }}" loading="lazy" onerror="this.remove()"></div>
+<div class="p-3 d-flex flex-column flex-grow-1"><h5 class="mb-1"><a class="text-decoration-none text-reset" href="{{ url_for('food', fid=f.id) }}">{{ f.name }}</a></h5>
+<div class="small text-muted mb-2"><span class="stars">★</span> {{ f.rating or 'New' }} {% if f.reviews %}({{ f.reviews }}){% endif %}</div>
+<p class="small text-muted flex-grow-1">{{ f.description[:62] }}…</p>
+<div class="d-flex justify-content-between align-items-center"><span class="price">₹{{ '%.0f'|format(f.price) }}</span>
+<a class="btn btn-chili btn-sm" href="{{ url_for('cart_add', fid=f.id) }}">+ Add</a></div></div></div></div>

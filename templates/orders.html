@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}<div class="container py-5"><h1 class="section-title mb-4">My orders</h1>
+{% for o,its in data %}<div class="panel mb-4"><div class="d-flex justify-content-between flex-wrap"><h5>Order #{{ o.id }}</h5><span class="text-muted">{{ o.created[:16] }} · {{ o.payment }}</span></div>
+<p class="mb-1">{% for i in its %}{{ i.quantity }} × {{ i.name }}{{ ', ' if not loop.last }}{% endfor %}</p><p class="small text-muted">Deliver to: {{ o.address }}</p>
+<div class="track">{% set cur = statuses.index(o.status) %}{% for s in statuses %}<div class="step {{ 'done' if loop.index0 <= cur }}"><i>{{ '✓' if loop.index0 <= cur else loop.index }}</i>{{ s }}</div>{% endfor %}</div>
+<div class="text-end"><b class="price">Total ₹{{ '%.0f'|format(o.total) }}</b></div></div>
+{% else %}<div class="panel text-center py-5"><div style="font-size:4rem">🍽️</div><h4>No orders yet</h4><a class="btn btn-chili mt-2" href="{{ url_for('menu') }}">Order something tasty</a></div>{% endfor %}</div>{% endblock %}

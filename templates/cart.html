@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block body %}<div class="container py-5"><h1 class="section-title mb-4">Your cart</h1>
+{% if items %}<div class="row g-4"><div class="col-lg-8">{% for r in items %}<div class="panel mb-3 d-flex align-items-center gap-3 py-3">
+<div class="thumb rounded-4" style="width:84px;height:84px;font-size:2.2rem;aspect-ratio:1;flex:none">{{ r.emoji }}<img src="{{ r.image }}" onerror="this.remove()" alt=""></div>
+<div class="flex-grow-1"><h5 class="m-0">{{ r.name }}</h5><span class="text-muted">₹{{ '%.0f'|format(r.price) }}</span></div>
+<div class="qty d-flex align-items-center gap-2"><a href="{{ url_for('cart_update', cid=r.cid, op='dec') }}">−</a><b>{{ r.quantity }}</b><a href="{{ url_for('cart_update', cid=r.cid, op='inc') }}">+</a></div>
+<b class="price" style="min-width:70px;text-align:right">₹{{ '%.0f'|format(r.price*r.quantity) }}</b><a class="text-danger" href="{{ url_for('cart_update', cid=r.cid, op='del') }}"><i class="bi bi-trash"></i></a></div>{% endfor %}</div>
+<div class="col-lg-4"><div class="panel">{% include '_summary.html' %}<a class="btn btn-chili w-100 mt-3" href="{{ url_for('checkout') }}">Proceed to checkout</a></div></div></div>
+{% else %}<div class="panel text-center py-5"><div style="font-size:4rem">🛒</div><h4>Your cart is empty</h4><a class="btn btn-chili mt-2" href="{{ url_for('menu') }}">Browse the menu</a></div>{% endif %}</div>{% endblock %}

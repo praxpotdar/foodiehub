@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}<div class="container py-5"><h1 class="section-title mb-4">Checkout</h1><div class="row g-4">
+<div class="col-lg-7"><form method="post" class="panel"><h5>Delivery address</h5>
+<input class="form-control mb-3" name="address" placeholder="House no., street, area" required>
+<div class="row g-3 mb-3"><div class="col-7"><input class="form-control" name="city" value="Nashik" required></div><div class="col-5"><input class="form-control" name="pincode" placeholder="Pincode" pattern="[0-9]{6}" required></div></div>
+<input class="form-control mb-4" name="phone" placeholder="Phone number" required><h5>Payment method</h5>
+{% for v,l in [('Cash on Delivery','💵 Cash on Delivery'),('UPI','📱 UPI'),('Card','💳 Credit / Debit card')] %}
+<label class="panel py-2 mb-2 d-block border"><input type="radio" name="payment" value="{{ v }}" {{ 'checked' if loop.first }} onchange="pay(this.value)"> {{ l }}</label>{% endfor %}
+<div id="upi" class="d-none mb-3"><input class="form-control" placeholder="yourname@upi"></div>
+<div id="card" class="d-none mb-3"><input class="form-control mb-2" placeholder="Card number" maxlength="19"><div class="row g-2"><div class="col"><input class="form-control" placeholder="MM/YY"></div><div class="col"><input class="form-control" placeholder="CVV" type="password" maxlength="4"></div></div></div>
+<small class="text-muted d-block mb-3">Demo project: no real payment is processed.</small><button class="btn btn-chili btn-lg w-100">Place order · ₹{{ '%.0f'|format(total) }}</button></form></div>
+<div class="col-lg-5"><div class="panel">{% for r in items %}<div class="d-flex justify-content-between small mb-1"><span>{{ r.quantity }} × {{ r.name }}</span><span>₹{{ '%.0f'|format(r.price*r.quantity) }}</span></div>{% endfor %}<hr>{% include '_summary.html' %}</div></div></div></div>
+<script>function pay(v){document.getElementById('upi').classList.toggle('d-none',v!='UPI');document.getElementById('card').classList.toggle('d-none',v!='Card')}</script>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}<div class="container py-5"><div class="row g-5">
+<div class="col-md-6"><div class="thumb rounded-4" style="font-size:9rem">{{ f.emoji }}<img src="{{ f.image }}" alt="{{ f.name }}" onerror="this.remove()"></div></div>
+<div class="col-md-6"><span class="badge text-bg-warning rounded-pill">{{ f.category }}</span><h1 class="section-title mt-2">{{ f.name }}</h1>
+<div class="mb-2"><span class="stars">★</span> {{ f.rating or 'No ratings yet' }} · {{ f.reviews }} reviews</div><p class="lead">{{ f.description }}</p>
+<div class="price fs-2 mb-3">₹{{ '%.0f'|format(f.price) }}</div><a class="btn btn-chili btn-lg" href="{{ url_for('cart_add', fid=f.id) }}">Add to cart</a>
+<a class="btn btn-light btn-lg rounded-pill ms-2" href="{{ url_for('wishlist_toggle', fid=f.id) }}">{{ '♥ Saved' if f.id in wishlist else '♡ Save' }}</a></div></div>
+<div class="row g-4 mt-4"><div class="col-md-5"><div class="panel"><h4>Rate this dish</h4>
+<form method="post"><select name="rating" class="form-select mb-2"><option value="5">★★★★★ Loved it</option><option value="4">★★★★ Great</option><option value="3">★★★ Good</option><option value="2">★★ Okay</option><option value="1">★ Poor</option></select>
+<textarea name="comment" class="form-control mb-2" rows="3" placeholder="Share your feedback" required></textarea><button class="btn btn-chili">Post review</button></form></div></div>
+<div class="col-md-7"><h4>Customer reviews</h4>{% for r in revs %}<div class="panel mb-2 py-3"><b>{{ r.name }}</b> <span class="stars">{{ '★'*r.rating }}</span><p class="m-0">{{ r.comment }}</p></div>{% else %}<p class="text-muted">Be the first to review this dish.</p>{% endfor %}</div></div></div>{% endblock %}

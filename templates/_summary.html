@@ -1,0 +1,6 @@
+<h5>Order summary</h5>
+<form method="post" action="{{ url_for('coupon') }}" class="d-flex gap-2 my-3"><input class="form-control" name="code" placeholder="Coupon (WELCOME10)" value="{{ code or '' }}"><button class="btn btn-saffron">Apply</button></form>
+<div class="d-flex justify-content-between"><span>Subtotal</span><span>₹{{ '%.0f'|format(sub) }}</span></div>
+{% if disc %}<div class="d-flex justify-content-between text-success"><span>Discount ({{ code }})</span><span>−₹{{ '%.0f'|format(disc) }}</span></div>{% endif %}
+<div class="d-flex justify-content-between"><span>Delivery</span><span>{{ 'FREE' if not delivery else '₹'~delivery }}</span></div><hr>
+<div class="d-flex justify-content-between fs-5"><b>Total</b><b class="price">₹{{ '%.0f'|format(total) }}</b></div>

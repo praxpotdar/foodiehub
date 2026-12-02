@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<section class="hero py-5"><div class="container py-lg-4"><div class="row align-items-center g-5">
+<div class="col-lg-6"><span class="badge text-bg-warning rounded-pill mb-3 px-3 py-2">🔥 Free delivery above ₹500</span>
+<h1>Hungry? Dinner is already on its way.</h1><p class="lead my-4">Pizza, burgers, biryani and noodles from kitchens you'll love — hot at your door in 30 minutes.</p>
+<form action="{{ url_for('menu') }}" class="search-pill"><input name="q" placeholder="Search pizza, biryani, noodles…"><button class="btn btn-chili">Search</button></form></div>
+<div class="col-lg-6 text-center"><div class="hero-img hero-fallback mx-auto" style="position:relative">🍕<img class="hero-img" style="position:absolute;inset:0;border:0" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" alt="Pizza" onerror="this.remove()"></div></div></div></div></section>
+<div class="container my-5"><h2 class="section-title mb-4">What are you craving?</h2><div class="row g-3">
+{% for n,e in categories %}<div class="col-4 col-md-2"><a class="cat-chip" href="{{ url_for('menu', category=n) }}"><span>{{ e }}</span>{{ n }}</a></div>{% endfor %}</div></div>
+<div class="container my-5"><h2 class="section-title mb-4">Today's offers</h2><div class="row g-4">
+<div class="col-md-4"><div class="offer" style="background:linear-gradient(135deg,#D62839,#ff6b4a)"><h3>10% off your first order</h3><p>New here? Welcome gift on us.</p><code>WELCOME10</code></div></div>
+<div class="col-md-4"><div class="offer" style="background:linear-gradient(135deg,#2E8B57,#7bc67e)"><h3>Flat 20% off</h3><p>Big appetite? Save more on your cart.</p><code>SAVE20</code></div></div>
+<div class="col-md-4"><div class="offer" style="background:linear-gradient(135deg,#FFB627,#ff8a00);color:#2A1630"><h3>Free delivery</h3><p>On every order above ₹500.</p><code style="background:#2a163022;color:#2A1630">No code needed</code></div></div></div></div>
+<div class="container my-5"><div class="d-flex justify-content-between align-items-end mb-4"><h2 class="section-title m-0">Popular right now</h2><a href="{{ url_for('menu') }}" class="btn btn-saffron">See full menu</a></div>
+<div class="row g-4">{% for f in popular %}{% include '_card.html' %}{% endfor %}</div></div>{% endblock %}
